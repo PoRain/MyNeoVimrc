@@ -58,6 +58,12 @@ vim.keymap.set({ 'n' }, '<A-l>', '<C-w>l')
 -- Map <j-k> to ESC in insert mode
 vim.keymap.set({ 'i' }, 'jk', '<Esc>')
 
+-- Modify tab from \t to 4 space char
+vim.opt.tabstop = 4
+vim.opt.shiftwidth = 4
+vim.opt.softtabstop = 4
+vim.opt.expandtab = true
+
 -- AUTOCOMMANDS (EVENT HANDLERS)
 --
 -- See `:h lua-guide-autocommands`, `:h autocmd`, `:h nvim_create_autocmd()`
