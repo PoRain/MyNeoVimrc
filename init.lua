@@ -108,9 +108,23 @@ vim.pack.add({
   'https://github.com/stevearc/quicker.nvim',
   -- Git integration
   'https://github.com/lewis6991/gitsigns.nvim',
+  -- Tree plugins
+  'https://github.com/nvim-tree/nvim-web-devicons',
+  'https://github.com/nvim-tree/nvim-tree.lua',
 })
 
 require('fzf-lua').setup { fzf_colors = true }
 require('mini.completion').setup {}
 require('quicker').setup {}
 require('gitsigns').setup {}
+
+-- neovim-tree setup
+vim.g.loaded_netrw=1
+vim.g.loaded_netrwPlugin=1
+vim.opt.termguicolors=true
+require('nvim-tree').setup{}
+
+-- nvim-web-devicons setup
+-- need download fonts: https://www.nerdfonts.com/font-downloads
+require('nvim-web-devicons').setup{}
+require('nvim-web-devicons').get_icons()
