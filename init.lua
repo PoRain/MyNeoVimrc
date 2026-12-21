@@ -26,6 +26,13 @@ vim.api.nvim_create_autocmd('UIEnter', {
   end,
 })
 
+-- Custom setup
+-- nvim 透明度设置
+vim.api.nvim_set_hl(0, "Normal", { bg = "none" })       -- 主编辑区背景透明
+vim.api.nvim_set_hl(0, "Search", { bg = "none" })       -- 搜索匹配（按n跳转）背景透明
+vim.api.nvim_set_hl(0, "IncSearch", { bg = "none" })    -- 增量搜索高亮透明
+vim.api.nvim_set_hl(0, "NormalFloat", { bg = "none" })  -- 浮动窗口背景透明
+
 -- Case-insensitive searching UNLESS \C or one or more capital letters in the search term
 vim.o.ignorecase = true
 vim.o.smartcase = true
