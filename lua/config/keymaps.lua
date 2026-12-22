@@ -13,9 +13,6 @@ vim.keymap.set({ 'n' }, '<A-j>', '<C-w>j')
 vim.keymap.set({ 'n' }, '<A-k>', '<C-w>k')
 vim.keymap.set({ 'n' }, '<A-l>', '<C-w>l')
 
--- jk to exit insert mode
-vim.keymap.set({ 'i' }, 'jk', '<Esc>')
-
 -- resize window
 vim.keymap.set({ 'n' }, '<A-Up>', ':resize +2<CR>', { desc = 'Increase height' })
 vim.keymap.set({ 'n' }, '<A-Down>', ':resize -2<CR>', { desc = 'Decrease height' })
