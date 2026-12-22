@@ -1,0 +1,23 @@
+-- Install third-party plugins via "vim.pack.add()"
+vim.pack.add({
+  -- Quickstart configs for LSP
+  'https://github.com/neovim/nvim-lspconfig',
+  -- Fuzzy picker
+  'https://github.com/ibhagwan/fzf-lua',
+  -- Autocompletion
+  'https://github.com/nvim-mini/mini.completion',
+  -- Enhanced quickfix/loclist
+  'https://github.com/stevearc/quicker.nvim',
+  -- Git integration
+  'https://github.com/lewis6991/gitsigns.nvim',
+  -- Tree plugins
+  'https://github.com/nvim-tree/nvim-web-devicons',
+  'https://github.com/nvim-tree/nvim-tree.lua',
+})
+
+-- 各插件配置
+require('plugins.lsp')
+require('plugins.completion')
+require('plugins.fzf')
+require('plugins.git')
+require('plugins.tree')
