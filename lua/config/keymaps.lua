@@ -18,3 +18,6 @@ vim.keymap.set({ 'n' }, '<A-Up>', ':resize +2<CR>', { desc = 'Increase height' }
 vim.keymap.set({ 'n' }, '<A-Down>', ':resize -2<CR>', { desc = 'Decrease height' })
 vim.keymap.set({ 'n' }, '<A-Left>', ':vertical resize -2<CR>', { desc = 'Increase height' })
 vim.keymap.set({ 'n' }, '<A-Right>', ':vertical resize +2<CR>', { desc = 'Increase height' })
+
+-- set error info
+vim.keymap.set({ 'n' }, 'ge', vim.diagnostic.open_float, { desc = 'Show diagnostic error message' })
