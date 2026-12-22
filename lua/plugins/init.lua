@@ -13,6 +13,8 @@ vim.pack.add({
   -- Tree plugins
   'https://github.com/nvim-tree/nvim-web-devicons',
   'https://github.com/nvim-tree/nvim-tree.lua',
+  -- Bufferline plugins
+  'https://github.com/akinsho/bufferline.nvim',
 })
 
 -- 各插件配置
@@ -21,3 +23,4 @@ require('plugins.completion')
 require('plugins.fzf')
 require('plugins.git')
 require('plugins.tree')
+require('plugins.bufferline')
