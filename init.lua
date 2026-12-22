@@ -65,6 +65,28 @@ vim.keymap.set({ 'n' }, '<A-l>', '<C-w>l')
 -- Map <j-k> to ESC in insert mode
 vim.keymap.set({ 'i' }, 'jk', '<Esc>')
 
+-- 设置代码跳转
+-- 设置快捷键映射的辅助函数
+local bufopts = { noremap = true, silent = true, buffer = bufnr }
+
+-- gd: 跳转到定义 (Go to definition)
+vim.keymap.set('n', 'gd', vim.lsp.buf.definition, bufopts)
+
+-- gD: 跳转到声明 (Go to declaration)
+vim.keymap.set('n', 'gD', vim.lsp.buf.declaration, bufopts)
+
+-- gr: 查找所有引用 (Go to references)
+vim.keymap.set('n', 'gr', vim.lsp.buf.references, bufopts)
+
+-- gi: 跳转到实现 (Go to implementation)
+vim.keymap.set('n', 'gi', vim.lsp.buf.implementation, bufopts)
+
+-- K: 查看悬浮文档/类型信息 (Hover)
+vim.keymap.set('n', 'K', vim.lsp.buf.hover, bufopts)
+
+-- <C-k>: 查看函数签名帮助 (Signature help)
+vim.keymap.set('n', '<C-k>', vim.lsp.buf.signature_help, bufopts)
+
 -- Modify tab from \t to 4 space char
 vim.opt.tabstop = 4
 vim.opt.shiftwidth = 4
@@ -119,6 +141,9 @@ vim.pack.add({
   'https://github.com/nvim-tree/nvim-web-devicons',
   'https://github.com/nvim-tree/nvim-tree.lua',
 })
+
+-- lspconfig setup
+vim.lsp.enable('clangd')
 
 require('fzf-lua').setup { fzf_colors = true }
 require('mini.completion').setup {}
