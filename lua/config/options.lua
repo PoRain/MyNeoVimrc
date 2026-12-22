@@ -1,5 +1,5 @@
 -- See `:h vim.o` / `:h option-list`
-
+vim.opt.mouse = ""
 vim.o.number = true          -- Show line numbers
 vim.o.relativenumber = true  -- Relative line numbers
 
