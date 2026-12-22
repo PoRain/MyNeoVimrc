@@ -2,7 +2,11 @@
 vim.g.loaded_netrw = 1
 vim.g.loaded_netrwPlugin = 1
 
-require('nvim-tree').setup {}
+require('nvim-tree').setup {
+    filters = {
+        dotfiles = true,
+    }
+}
 
 -- nvim-web-devicons（需要 Nerd Font：https://www.nerdfonts.com/font-downloads）
 require('nvim-web-devicons').setup {}
