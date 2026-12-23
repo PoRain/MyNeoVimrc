@@ -1,11 +1,11 @@
 -- clangd 配置（Neovim 0.11+ 原生 LSP API）
-vim.lsp.config('clangd', {
-  cmd = { 'clangd', '--background-index', '--clang-tidy' },
-  filetypes = { 'c', 'cpp', 'objc', 'objcpp', 'cuda' },
-  root_markers = { '.clangd', 'compile_commands.json', '.git' },
+vim.lsp.config('clangd-server', {
+    cmd = { 'clangd', '--background-index', '--clang-tidy' },
+    filetypes = { 'c', 'cpp', 'objc', 'objcpp', 'cuda' },
+    root_markers = { '.clangd', 'compile_commands.json', '.git' },
 })
 
-vim.lsp.enable('clangd')
+vim.lsp.enable('clangd-server')
 
 -- LSP 快捷键：在服务器挂载到 buffer 时按 buffer 绑定
 -- （修复了原配置中 `buffer = bufnr` 未定义的 bug）
