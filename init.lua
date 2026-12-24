@@ -2,12 +2,13 @@
 -- NOTE: Must happen before plugins are loaded (otherwise wrong leader will be used)
 vim.g.mapleader = ' '
 
--- 核心配置
 require('config.options')
-require('config.keymaps')
 
 -- 插件
 require('plugins')
+
+-- 核心配置
+require('config.keymaps')
 
 -- AUTOCOMMANDS (全局，不依赖插件)
 -- Highlight when yanking (copying) text. See `:h vim.hl.hl_op()`
