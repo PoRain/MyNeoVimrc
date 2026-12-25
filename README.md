@@ -17,3 +17,4 @@
         cp ./config/example.keyd.conf /etc/keyd/default.conf
         sudo keyd reload
         ```
+6. xclip
