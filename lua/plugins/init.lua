@@ -15,6 +15,8 @@ vim.pack.add({
   'https://github.com/nvim-tree/nvim-tree.lua',
   -- Bufferline plugins
   'https://github.com/akinsho/bufferline.nvim',
+  -- Hex Edit plugins
+  'https://github.com/dharmablade/hexedit.nvim',
 })
 
 -- 各插件配置
@@ -24,3 +26,4 @@ require('plugins.fzf')
 require('plugins.git')
 require('plugins.tree')
 require('plugins.bufferline')
+require('plugins.hexedit')

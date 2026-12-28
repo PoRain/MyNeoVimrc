@@ -61,5 +61,10 @@ vim.keymap.set("n", "<A-l>", "<Cmd>BufferLineCycleNext<CR>", { silent = true, de
 vim.keymap.set("n", "<A-k>", "<Cmd>BufferLineMovePrev<CR>", { silent = true, desc = "移动到上一个位置" })
 vim.keymap.set("n", "<A-j>", "<Cmd>BufferLineMoveNext<CR>", { silent = true, desc = "移动到下一个位置" })
 vim.keymap.set("n", "<A-q>", "<Cmd>bdelete<CR>", { silent = true, desc = "关闭当前标签" })
+
+-- Hex Edit keymap
+vim.keymap.set("n", "<leader>hv", "<Cmd>HexView<CR>", { silent = true, desc = "打开 Hex 预览" })
+vim.keymap.set("n", "<leader>hn", "<Cmd>HexPageNext<CR>", { silent = true, desc = "Hex 下一页" })
+vim.keymap.set("n", "<leader>hp", "<Cmd>HexPagePrev<CR>", { silent = true, desc = "Hex 上一页" })
 --------------------------- Plugins Keymap End --------------------------
 -------------------------------------------------------------------------
