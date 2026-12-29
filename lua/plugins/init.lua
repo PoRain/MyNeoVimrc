@@ -1,7 +1,5 @@
 -- Install third-party plugins via "vim.pack.add()"
 vim.pack.add({
-  -- Quickstart configs for LSP
-  'https://github.com/neovim/nvim-lspconfig',
   -- Fuzzy picker
   'https://github.com/ibhagwan/fzf-lua',
   -- Autocompletion
@@ -20,10 +18,13 @@ vim.pack.add({
 })
 
 -- 各插件配置
-require('plugins.lsp')
 require('plugins.completion')
 require('plugins.fzf')
-require('plugins.git')
+require('plugins.gitsigns')
+require('plugins.quicker')
 require('plugins.tree')
 require('plugins.bufferline')
 require('plugins.hexedit')
+
+-- Add the "nohlsearch" package to automatically disable search highlighting
+vim.cmd('packadd! nohlsearch')

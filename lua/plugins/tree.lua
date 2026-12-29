@@ -9,6 +9,6 @@ require('nvim-tree').setup {
     }
 }
 
--- nvim-web-devicons（需要 Nerd Font：https://www.nerdfonts.com/font-downloads）
-require('nvim-web-devicons').setup {}
-require('nvim-web-devicons').get_icons()
+local map = vim.keymap.set
+map('n', '<leader>to', ':NvimTreeToggle<CR>', { silent = true, desc = '开关文件树' })
+map('n', '<leader>tf', ':NvimTreeFindFile<CR>', { silent = true, desc = '定位当前文件' })

@@ -3,17 +3,10 @@ vim.opt.mouse = ""
 vim.o.number = true          -- Show line numbers
 vim.o.relativenumber = true  -- Relative line numbers
 
--- Sync clipboard between OS and Neovim (deferred to reduce startup time)
-vim.api.nvim_create_autocmd('UIEnter', {
-  callback = function()
-    vim.o.clipboard = 'unnamedplus'
-  end,
-})
-
 -- 透明度设置
 vim.api.nvim_set_hl(0, "Normal", { bg = "none" })       -- 主编辑区背景透明
-vim.api.nvim_set_hl(0, "Search", { bg = "none" })       -- 搜索匹配背景透明
-vim.api.nvim_set_hl(0, "IncSearch", { bg = "none" })    -- 增量搜索高亮透明
+vim.api.nvim_set_hl(0, 'Search', { fg = '#e0af68', underline = true })
+vim.api.nvim_set_hl(0, 'IncSearch', { fg = '#1a1b26', bg = '#ff9e64' })
 vim.api.nvim_set_hl(0, "NormalFloat", { bg = "none" })  -- 浮动窗口背景透明
 
 -- Searching
@@ -33,3 +26,13 @@ vim.opt.expandtab = true
 
 -- True color
 vim.opt.termguicolors = true
+
+vim.opt.undofile = true
+vim.opt.signcolumn = 'yes'
+vim.opt.splitright = true
+vim.opt.splitbelow = true
+vim.opt.inccommand = 'split'
+vim.opt.updatetime = 250
+vim.opt.timeoutlen = 400
+vim.opt.completeopt = { 'menu', 'menuone', 'noselect' }
+vim.opt.sidescrolloff = 8
