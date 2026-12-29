@@ -12,14 +12,3 @@ vim.api.nvim_create_autocmd('TextYankPost', {
     vim.hl.hl_op()
   end,
 })
-
--- Use installed parsers and fall back to syntax highlighting when unavailable.
-vim.api.nvim_create_autocmd('FileType', {
-    pattern = { 'c', 'cpp', 'lua' },
-    callback = function(ev)
-        local lang = vim.treesitter.language.get_lang(ev.match)
-        if lang and vim.treesitter.language.add(lang) then
-            vim.treesitter.start(ev.buf, lang)
-        end
-    end,
-})

@@ -1,5 +1,6 @@
 -- Install third-party plugins via "vim.pack.add()"
 vim.pack.add({
+  { src = 'https://github.com/nvim-treesitter/nvim-treesitter', version = 'main' },
   -- Fuzzy picker
   'https://github.com/ibhagwan/fzf-lua',
   -- Autocompletion
@@ -18,6 +19,7 @@ vim.pack.add({
 })
 
 -- 各插件配置
+require('plugins.treesitter')
 require('plugins.completion')
 require('plugins.fzf')
 require('plugins.gitsigns')

@@ -31,7 +31,29 @@
 `nvim-pack-lock.json` 与配置一起保存。已有插件目录中的额外插件可能被
 `vim.pack` 自动补回锁文件，更新时请检查差异。
 
-C、C++ 和 Lua 优先使用本地可用的 Tree-sitter 解析器。未安装对应解析器时沿用默认语法高亮。
+## Tree-sitter 高亮与折叠
+
+原生 `vim.pack` 管理 [nvim-treesitter](https://github.com/nvim-treesitter/nvim-treesitter)。
+[treesitter.lua](lua/plugins/treesitter.lua) 使用 Neovim 内置 API 高亮 C、C++、Lua、CMake、Make、Bash、JSON 和 YAML。
+只有 C/C++ 使用语法树折叠，默认展开。缩进规则和 `Space cf` 的 clangd 格式化保持不变。
+
+### 安装与更新
+
+1. 安装 C 编译器、`curl`、`tar` 和 [Tree-sitter CLI](https://github.com/tree-sitter/tree-sitter/releases) 0.26.1 或更高版本。用 `tree-sitter --version` 确认命令可用。
+2. 首次启动需要联网。配置异步安装缺少的 `cpp`、`cmake`、`make`、`bash`、`json`、`yaml`，并自动处理 C++ 对 C 的依赖。Lua 使用内置解析器。安装完成后重新打开文件即可生效。
+3. 通过 `vim.pack` 更新插件后执行 `:TSUpdate`，同步解析器版本。缺少 CLI 时跳过自动安装，已有解析器仍可使用。
+
+### 折叠与检查
+
+| 普通模式按键 | 操作 |
+| --- | --- |
+| `za` | 切换当前代码块的折叠状态 |
+| `zc` / `zo` | 折叠或展开当前代码块 |
+| `zM` / `zR` | 折叠或展开全部代码块 |
+
+打开 C++ 文件后，用 `:InspectTree` 查看语法树，`:Inspect` 查看光标处的高亮来源。
+用 `:setlocal foldmethod? foldexpr?` 确认折叠方式为 `expr`，表达式调用 `vim.treesitter.foldexpr()`。
+如未生效，运行 `:checkhealth vim.treesitter`，并用 `:messages` 查看安装日志。
 
 ## C/C++ 四空格格式化
 
