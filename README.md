@@ -33,6 +33,22 @@
 
 C、C++ 和 Lua 优先使用本地可用的 Tree-sitter 解析器。未安装对应解析器时沿用默认语法高亮。
 
+## C/C++ 四空格格式化
+
+[.clang-format](extras/clang-format/.clang-format) 基于 LLVM 风格，使用四个空格缩进，不使用制表符。
+要让家目录下的项目默认使用这份配置，在仓库根目录（含 `init.lua` 的目录）执行以下命令。
+
+```sh
+ln -s "$PWD/extras/clang-format/.clang-format" "$HOME/.clang-format"
+readlink "$HOME/.clang-format"
+```
+
+如果 `~/.clang-format` 已存在，请先检查并备份原配置。上面的命令不会覆盖已有文件。
+软链接指向仓库中的文件，移动仓库后需要重新创建链接。
+
+打开 C/C++ 文件，等 clangd 挂载后按 `Space cf` 格式化。clangd 从源文件所在目录向上查找格式配置。
+如果项目内有更近的 `.clang-format` 或 `_clang-format`，会优先使用项目配置。
+
 ## 快捷键速查
 
 **Leader 是空格键。** `Space ff` 表示依次按空格、f、f，`Ctrl+w h` 表示先按 Ctrl+w，松开后再按 h。字母区分大小写。按 `Space fk` 可搜索当前映射。
