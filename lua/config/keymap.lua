@@ -12,6 +12,8 @@ map('n', '<C-Up>', ':resize -2<CR>', { desc = '减小窗口高度' })
 -- 02. 终端 {{{
 -- lua/plugins/toggleterm.lua
 -- n/t  <leader>tt   打开或隐藏终端（终端模式仅限 ToggleTerm）
+-- n    <leader>ts   选择终端
+-- n    <leader>tT   切换浮动终端
 map('t', '<Esc>', '<C-\\><C-n>', { desc = '退出终端输入模式' })
 for _, dir in ipairs({ 'h', 'j', 'k', 'l' }) do
     map('t', '<C-w>' .. dir, '<C-\\><C-n><C-w>' .. dir, { desc = '切换窗口 ' .. dir })
