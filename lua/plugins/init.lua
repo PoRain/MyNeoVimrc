@@ -14,6 +14,7 @@ vim.pack.add({
   'https://github.com/nvim-tree/nvim-tree.lua',
   -- Bufferline plugins
   'https://github.com/akinsho/bufferline.nvim',
+  'https://github.com/akinsho/toggleterm.nvim',
   -- Hex Edit plugins
   'https://github.com/dharmablade/hexedit.nvim',
 })
@@ -26,6 +27,7 @@ require('plugins.gitsigns')
 require('plugins.quicker')
 require('plugins.tree')
 require('plugins.bufferline')
+require('plugins.toggleterm')
 require('plugins.hexedit')
 
 -- Add the "nohlsearch" package to automatically disable search highlighting

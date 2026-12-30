@@ -92,6 +92,7 @@ readlink "$HOME/.clang-format"
 
 | 按键 | 模式 | 操作 |
 | --- | --- | --- |
+| `Space tt` | 普通、ToggleTerm 终端 | 打开或隐藏底部终端，保留会话 |
 | `Esc` | 终端 | 退出终端输入模式，保留终端进程 |
 | `Ctrl+w h` | 终端 | 切换到左侧窗口 |
 | `Ctrl+w j` | 终端 | 切换到下方窗口 |
